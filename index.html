@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يثرب ❤️ من تيتو</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; user-select: none; }
+        body {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('https://transparenttextures.com') repeat;
+            animation: moveStars 60s linear infinite;
+            z-index: 0;
+        }
+        @keyframes moveStars { from { background-position: 0 0; } to { background-position: -1000px 1000px; } }
+        .container {
+            position: relative; z-index: 1; width: 90%; max-width: 400px; height: 85vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .slide {
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            width: 100%; animation: fadeIn 0.6s ease;
+        }
+        .slide.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .heart-icon { font-size: 65px; filter: drop-shadow(0 0 15px rgba(255, 105, 135, 0.7)); margin-bottom: 20px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        h2 { font-size: 20px; line-height: 1.6; margin-bottom: 20px; font-weight: 600; }
+        p { font-size: 16px; color: #ddd; line-height: 1.8; }
+        input {
+            width: 85%; padding: 14px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08); color: #fff; text-align: center; font-size: 18px;
+            margin-bottom: 15px; outline: none;
+        }
+        .btn-gold {
+            width: 85%; padding: 14px; border-radius: 25px; border: none;
+            background: linear-gradient(45deg, #d4af37, #f3e5ab, #d4af37);
+            color: #1a1a1a; font-weight: 700; font-size: 18px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); transition: transform 0.2s;
+        }
+        .btn-gold:active { transform: scale(0.96); }
+        .error-msg { color: #ff8a8a; font-size: 14px; margin-top: 12px; min-height: 20px; }
+        .card-box {
+            border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 20px; padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.03); width: 100%; backdrop-filter: blur(5px);
+        }
+        .big-number { font-size: 55px; font-weight: 700; color: #f3e5ab; margin-bottom: 10px; }
+        .grid-reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 15px; }
+        .reason-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px; height: 95px; display: flex; align-items: center; justify-content: center;
+            padding: 10px; cursor: pointer; font-size: 14px; transition: 0.3s;
+        }
+        .reason-card.revealed { background: rgba(212, 175, 55, 0.15); border-color: #d4af37; }
+        .fingerprint-circle {
+            width: 130px; height: 130px; border-radius: 50%; border: 4px solid rgba(255, 105, 135, 0.3);
+            display: flex; align-items: center; justify-content: center; font-size: 45px;
+            margin: 25px 0; cursor: pointer; position: relative; transition: 0.3s;
+        }
+        .fingerprint-circle.holding { border-color: #ff6987; box-shadow: 0 0 25px #ff6987; transform: scale(1.05); }
+        .choice-area { position: relative; width: 100%; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; }
+        .btn-no {
+            padding: 8px 22px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3);
+            background: transparent; color: #ccc; font-size: 14px; cursor: pointer; position: relative; transition: 0.2s;
+        }
+        .nav-bar {
+            position: fixed; bottom: 25px; width: 90%; max-width: 400px;
+            display: none; justify-content: space-between; align-items: center; z-index: 2;
+        }
+        .nav-btn {
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 18px; cursor: pointer;
+        }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: 0.3s; }
+        .dot.active { width: 22px; border-radius: 10px; background: #f3e5ab; }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <div class="slide active" id="slide-0">
+            <div class="heart-icon">💗</div>
+            <h2>الحاجة دي حقتك إنتي بس يا يثرب أكتبي كلمة السر</h2>
+            <input type="password" id="passInput" placeholder="••••">
+            <button class="btn-gold" onclick="checkPassword()">افتحي</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+        <div class="slide" id="slide-1">
+            <div style="font-size: 50px; margin-bottom: 15px;">🎁</div>
+            <h2>يثرب.. عملت ليك حاجة صغيرة، افتحيها على مهلك</h2>
+        </div>
+        <div class="slide" id="slide-2">
+            <div class="card-box">
+                <div style="font-size: 32px; color: #f3e5ab; font-weight: bold; margin-bottom: 10px;">24/07/2019</div>
+                <p>— اليوم الأيامي فيه بقت أحلى</p>
+            </div>
+        </div>
+        <div class="slide" id="slide-3">
+            <div class="big-number">2717</div>
+            <p>يوم وإنتي معاي، ولسه ما شبعت منك</p>
+        </div>
+        <div class="slide" id="slide-4">
+            <div style="font-size: 45px; margin-bottom: 15px;">😊</div>
+            <h2>ضحكتك بتنسيني تعب اليوم كله</h2>
+        </div>
+        <div class="slide" id="slide-5">
+            <div style="font-size: 45px; margin-bottom: 15px;">💬</div>
+            <h2>معاك حتى الونسة العادية ليها طعم تاني</h2>
+        </div>
+        <div class="slide" id="slide-6">
+            <p style="font-size: 18px; line-height: 2;">
+                يثرب، أنا ما بعرف أقول كلام كتير، لكن الدايرك تعرفيه إنك أحلى حاجة حصلت لي. ربنا يخليك لي وما يحرمني منك، بحبك شديد
+            </p>
+        </div>
+        <div class="slide" id="slide-7">
+            <h2>ليه بحبك؟</h2>
+            <p style="font-size: 13px;">افتحي القلوب واحد واحد</p>
+            <div class="grid-reasons">
+                <div class="reason-card" onclick="revealReason(this, 'ضحكتك البترد الروح')">💗</div>
+                <div class="reason-card" onclick="revealReason(this, 'حنيتك حتى وإنتي زعلانة')">💗</div>
+                <div class="reason-card" onclick="revealReason(this, 'الونسة معاك ما بتتمل')">💗</div>
+                <div class="reason-card" onclick="revealReason(this, 'بتسألي مني قبل ما أقول تعبان')">💗</div>
+                <div class="reason-card" onclick="revealReason(this, 'معاك بكون على طبيعتي')">💗</div>
+                <div class="reason-card" onclick="revealReason(this, 'لأنك إنتي... وبس')">💗</div>
+            </div>
+            <p style="font-size: 13px; margin-top: 15px; color: #f3e5ab;">ودي بس البداية ❤️</p>
+        </div>
+        <div class="slide" id="slide-8">
+            <h2 id="holdText">ختي إصبعك على قلبي وما ترفعيه</h2>
+            <div class="fingerprint-circle" id="heartHold" onmousedown="startHold()" onmouseup="endHold()" ontouchstart="startHold()" ontouchend="endHold()">💗</div>
+        </div>
+        <div class="slide" id="slide-9">
+            <h2>يثرب... تكملي العمر معاي؟</h2>
+            <div class="choice-area">
+                <button class="btn-gold" onclick="sayYes()">أيوه ❤️</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">متأكدة؟</button>
+            </div>
+        </div>
+        <div class="slide" id="slide-10">
+            <div style="font-size: 50px; margin-bottom: 15px;">🥺💍❤️</div>
+            <h2>كنت عارف من الليلة وإنتي حقتي وأنا حقك</h2>
+            <button class="btn-gold" style="margin-top: 25px;" onclick="restart()">شوفيها تاني</button>
+        </div>
+    </div>
+    <div class="nav-bar" id="navBar">
+        <button class="nav-btn" onclick="prevSlide()">❯</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button class="nav-btn" onclick="nextSlide()">❮</button>
+    </div>
+    <script>
+        let currentSlide = 0;
+        let holdTimer;
+        const noTexts = ["متأكدة؟", "ما بتقدري 😂", "حاولي تاني 😜", "مفيش خيار تاني ❤️"];
+        let noIndex = 0;
+        const dotsContainer = document.getElementById('dotsContainer');
+        for (let i = 1; i <= 9; i++) {
+            let dot = document.createElement('div');
+            dot.className = 'dot' + (i === 1 ? ' active' : '');
+            dotsContainer.appendChild(dot);
+        }
+        function checkPassword() {
+            const val = document.getElementById('passInput').value.trim();
+            if (val === 'يثرب') {
+                document.getElementById('navBar').style.display = 'flex';
+                goToSlide(1);
+            } else {
+                document.getElementById('errorMsg').innerText = 'لا لا، ما دي جربي تاني';
+            }
+        }
+        function goToSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide-' + n).classList.add('active');
+            currentSlide = n;
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((d, idx) => { d.classList.toggle('active', idx === (n - 1)); });
+            if (n === 10 || n === 0) { document.getElementById('navBar').style.display = 'none'; } 
+            else { document.getElementById('navBar').style.display = 'flex'; }
+        }
+        function nextSlide() { if (currentSlide < 9) goToSlide(currentSlide + 1); }
+        function prevSlide() { if (currentSlide > 1) goToSlide(currentSlide - 1); }
+        function revealReason(el, text) { el.innerText = text; el.classList.add('revealed'); }
+        function startHold() {
+            const circle = document.getElementById('heartHold');
+            circle.classList.add('holding');
+            holdTimer = setTimeout(() => {
+                document.getElementById('holdText').innerText = 'قلبي كلو ليك يا يثرب ❤️';
+                setTimeout(() => goToSlide(9), 1200);
+            }, 1500);
+        }
+        function endHold() { clearTimeout(holdTimer); document.getElementById('heartHold').classList.remove('holding'); }
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.floor(Math.random() * 140) - 70;
+            const y = Math.floor(Math.random() * 80) - 40;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            noIndex = (noIndex + 1) % noTexts.length;
+            btn.innerText = noTexts[noIndex];
+        }
+        function sayYes() { goToSlide(10); }
+        function restart() { document.getElementById('holdText').innerText = 'ختي إصبعك على قلبي وما ترفعيه'; goToSlide(1); }
+    </script>
+</body>
+</html>
